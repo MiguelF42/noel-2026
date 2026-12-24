@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" width="600" height="400">
+  <title>Un bus-restaurant à Paris, la nuit, sous la neige</title>
+  <style>
+    .f { animation: tombe 6s linear infinite; }
+    .f2 { animation-delay: -2s; }
+    .f3 { animation-delay: -4s; }
+    .roue { animation: tourne 1.4s linear infinite; transform-box: fill-box; transform-origin: center; }
+    .bus { animation: roule 1.2s ease-in-out infinite; }
+    .etoile { animation: brille 2.4s ease-in-out infinite; }
+    @keyframes tombe { from { transform: translateY(-400px); } to { transform: translateY(400px); } }
+    @keyframes tourne { to { transform: rotate(360deg); } }
+    @keyframes roule { 50% { transform: translateY(2px); } }
+    @keyframes brille { 50% { opacity: .2; } }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+  </style>
+  <defs>
+    <linearGradient id="ciel" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0b1c33"/>
+      <stop offset="1" stop-color="#2c4d78"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="400" fill="url(#ciel)"/>
+  <circle cx="505" cy="62" r="28" fill="#fdf3cf"/>
+  <g fill="#fdf3cf" class="etoile">
+    <circle cx="60" cy="50" r="2.5"/><circle cx="170" cy="90" r="2"/><circle cx="420" cy="30" r="2"/><circle cx="560" cy="140" r="2.5"/>
+  </g>
+  <!-- tour Eiffel -->
+  <path fill="#f2c14e" opacity=".75" d="M150 24l4 44 6 46 14 48 32 98h-24q-6-40-32-40t-32 40H94l32-98 14-48 6-46z"/>
+  <path fill="#f2c14e" d="M132 110h36v6h-36zM118 162h64v9h-64z"/>
+  <!-- toits -->
+  <path fill="#122743" d="M0 300V222h40l8-16h40l8 16h16v78zM470 300V214l36-24 36 24v18h14v-24h10v24h34v68z"/>
+  <g fill="#ffd27a"><path d="M20 240h9v13h-9zM62 246h9v13h-9zM494 236h9v13h-9zM520 236h9v13h-9zM574 248h9v13h-9z"/></g>
+
+  <!-- bus -->
+  <g class="bus">
+    <path fill="#b3192f" d="M112 168q0-26 30-26h330q22 0 34 22l20 50q6 14 6 30v68q0 12-12 12H124q-12 0-12-12z"/>
+    <path fill="#8d1023" d="M112 236h419l1 14H112z"/>
+    <!-- salle de restaurant à l'étage -->
+    <path fill="#ffe2a1" d="M128 162h346q14 0 22 16l20 48H128z"/>
+    <g fill="#b3192f"><path d="M196 162h8v64h-8zM272 162h8v64h-8zM348 162h8v64h-8zM424 162h8v64h-8z"/></g>
+    <!-- convives, lampes et tables -->
+    <g fill="#7a4a2b">
+      <circle cx="152" cy="192" r="10"/><path d="M138 226q0-22 14-22t14 22z"/>
+      <circle cx="248" cy="192" r="10"/><path d="M234 226q0-22 14-22t14 22z"/>
+      <circle cx="304" cy="194" r="10"/><path d="M290 226q0-20 14-20t14 20z"/>
+      <circle cx="400" cy="192" r="10"/><path d="M386 226q0-22 14-22t14 22z"/>
+      <circle cx="456" cy="194" r="10"/><path d="M442 226q0-20 14-20t14 20z"/>
+      <path d="M170 210h22v4h-9v12h-4v-12h-9zM322 210h22v4h-9v12h-4v-12h-9z"/>
+    </g>
+    <g fill="#f2c14e"><path d="M181 162v14l-8 8h16l-8-8zM333 162v14l-8 8h16l-8-8z"/></g>
+    <!-- rez-de-chaussée -->
+    <g fill="#cfe3f5"><path d="M130 260h70v36h-70zM210 260h70v36h-70zM290 260h70v36h-70zM450 260h66v36h-66z"/></g>
+    <path fill="#cfe3f5" d="M386 260h44v62h-44z"/>
+    <!-- guirlande -->
+    <path fill="none" stroke="#1f5c46" stroke-width="3" d="M112 246q30 20 60 0t60 0 60 0 60 0 60 0 60 0 59 0"/>
+    <g class="etoile" fill="#ffd166"><circle cx="142" cy="256" r="4"/><circle cx="262" cy="256" r="4"/><circle cx="382" cy="256" r="4"/><circle cx="502" cy="256" r="4"/></g>
+    <g class="etoile" style="animation-delay:-1.2s" fill="#6cc4ff"><circle cx="202" cy="256" r="4"/><circle cx="322" cy="256" r="4"/><circle cx="442" cy="256" r="4"/></g>
+    <rect x="522" y="286" width="10" height="16" rx="3" fill="#ffd166"/>
+    <!-- neige sur le toit -->
+    <path fill="#fff" d="M118 156q8-18 30-18h320q20 0 32 16-20-6-36-2-24-10-50 0-30-10-60 0-34-10-66 0-34-10-66 0-30-10-58 0-26-6-46 4z"/>
+  </g>
+
+  <!-- roues -->
+  <g transform="translate(180 322)"><g class="roue"><circle r="28" fill="#111a2a"/><circle r="12" fill="#c9d3df"/><path d="M-12-2h24v4h-24zM-2-12h4v24h-4z" fill="#56657a"/></g></g>
+  <g transform="translate(468 322)"><g class="roue"><circle r="28" fill="#111a2a"/><circle r="12" fill="#c9d3df"/><path d="M-12-2h24v4h-24zM-2-12h4v24h-4z" fill="#56657a"/></g></g>
+
+  <!-- sol enneigé -->
+  <path fill="#fbf6ec" d="M0 400v-52q90-16 180 0t200-2q120-16 220 4v50z"/>
+  <g fill="#1f5c46"><path d="M44 356l26-70 26 70zM548 358l22-58 22 58z"/></g>
+
+  <!-- flocons -->
+  <g fill="#fff">
+    <g class="f"><circle cx="40" cy="40" r="3"/><circle cx="240" cy="120" r="2.5"/><circle cx="390" cy="70" r="3.5"/><circle cx="540" cy="260" r="2.5"/></g>
+    <g class="f f2"><circle cx="100" cy="220" r="2.5"/><circle cx="310" cy="30" r="3"/><circle cx="460" cy="180" r="2"/><circle cx="580" cy="90" r="3"/></g>
+    <g class="f f3"><circle cx="20" cy="300" r="2"/><circle cx="200" cy="340" r="3"/><circle cx="350" cy="250" r="2.5"/><circle cx="500" cy="380" r="3"/></g>
+  </g>
+</svg>

@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Joyeux Noël ! Choisissez votre cadeau</title>
+  <meta name="description" content="Trois surprises parisiennes vous attendent. Choisissez votre cadeau de Noël.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#0b1c33">
+  <meta property="og:title" content="Joyeux Noël ! 🎄">
+  <meta property="og:description" content="Trois surprises vous attendent. À vous de choisir.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Nunito:wght@400;600;800&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <canvas id="neige" aria-hidden="true"></canvas>
+
+  <!-- ===================== ACCUEIL ===================== -->
+  <header class="hero">
+    <div class="guirlande" id="guirlande" aria-hidden="true"></div>
+
+    <div class="hero__ciel" aria-hidden="true">
+      <span class="lune"></span>
+      <svg class="traineau" viewBox="0 0 220 60" focusable="false">
+        <g fill="currentColor">
+          <!-- rennes -->
+          <g id="renne">
+            <ellipse cx="28" cy="30" rx="13" ry="7"/>
+            <path d="M37 27l7-9 6 2-2 5-4 0-4 7z"/>
+            <path d="M45 18l-3-9m1 4l-4-2m6 7l3-10m-1 4l4-3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+            <path d="M19 34l-6 12m12-10l-2 12m12-13l7 11m-3-13l11 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+          </g>
+          <use href="#renne" x="52" y="-3"/>
+          <!-- rênes -->
+          <path d="M42 27Q95 42 150 30" fill="none" stroke="currentColor" stroke-width="1"/>
+          <!-- traîneau -->
+          <path d="M148 28h14q4 12 20 10l14-14q6 2 6 8 0 14-14 16h-34q-6-6-6-20z"/>
+          <path d="M146 54h58q10 0 10-9" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>
+          <path d="M160 48v6m28-6v6" stroke="currentColor" stroke-width="2.6"/>
+          <!-- père Noël et sa hotte -->
+          <circle cx="172" cy="20" r="6"/>
+          <path d="M167 16l5-10 8 9z"/>
+          <path d="M165 26q8-3 14 2v8h-16z"/>
+          <path d="M182 30q-4-14 8-15t10 12z"/>
+        </g>
+      </svg>
+    </div>
+
+    <div class="hero__texte">
+      <p class="hero__sur">Pour vous, avec tout mon amour</p>
+      <h1>Joyeux Noël&nbsp;!</h1>
+      <p class="hero__intro">Cette année, c'est <strong>vous</strong> qui choisissez. Trois surprises parisiennes sont cachées sous le sapin.</p>
+      <a class="btn btn--or" href="#surprises">Voir les surprises <span class="rebond" aria-hidden="true">↓</span></a>
+    </div>
+
+    <svg class="hero__paysage" viewBox="0 0 800 160" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
+      <!-- toits de Paris -->
+      <path fill="#152c4a" d="M0 160V92h38l6-14h34l6 14h22v-30h10v30h20V80l26-16 26 16v80z M188 160V96h30V84h12v12h40l8-12h30l8 12v64z M520 160V90h24l8-16h40l8 16h18v-22h10v22h26v70z M654 160V84l30-18 30 18v14h26l6-14h34l6 14h14v62z"/>
+      <!-- tour Eiffel -->
+      <path fill="#1d3a5f" d="M400 6l4 30 5 34 12 34 27 56h-22q-6-26-26-26t-26 26h-22l27-56 12-34 5-34z M385 72h30v5h-30z M373 106h54v7h-54z"/>
+      <!-- fenêtres éclairées -->
+      <g fill="#ffd27a">
+        <path d="M14 108h7v10h-7zM52 100h7v10h-7zM134 96h7v10h-7zM156 122h7v10h-7zM240 112h7v10h-7zM292 104h7v10h-7zM548 108h7v10h-7zM584 126h7v10h-7zM676 100h7v10h-7zM750 112h7v10h-7z"/>
+      </g>
+      <!-- sapins -->
+      <g fill="#1f5c46">
+        <path d="M78 160l22-58 22 58zM306 160l18-48 18 48zM470 160l24-66 24 66zM620 160l16-44 16 44z"/>
+      </g>
+      <g fill="#fff" opacity=".9">
+        <path d="M100 102l8 21-8-4-8 4zM324 112l7 18-7-4-7 4zM494 94l9 25-9-5-9 5zM636 116l6 16-6-3-6 3z"/>
+      </g>
+      <!-- neige au sol -->
+      <path fill="#fbf6ec" d="M0 160v-14q70-18 150-6t170 2q90-14 170-2t170-4q80-14 140 2v22z"/>
+    </svg>
+  </header>
+
+  <main>
+    <!-- ===================== LES CHOIX ===================== -->
+    <section class="surprises" id="surprises" aria-labelledby="titre-surprises">
+      <h2 id="titre-surprises">Trois surprises à découvrir</h2>
+      <p class="surprises__aide">Ouvrez chaque cadeau, prenez votre temps, puis choisissez votre préféré.</p>
+
+      <div class="rappel" id="rappel" hidden>
+        <p>Votre choix&nbsp;: <strong id="rappel-nom"></strong></p>
+        <button type="button" class="btn btn--petit" data-open="merci">Envoyer notre choix</button>
+      </div>
+
+      <ul class="cartes">
+        <li class="carte" data-carte="cadeau-croisiere">
+          <div class="carte__image">
+            <img src="assets/img/croisiere-tour-eiffel-600.jpg"
+                 srcset="assets/img/croisiere-tour-eiffel-600.jpg 600w, assets/img/croisiere-tour-eiffel-1000.jpg 1000w"
+                 sizes="(min-width: 960px) 360px, (min-width: 640px) 40vw, 92vw"
+                 width="600" height="399" alt="Un bateau vitré sur la Seine devant la tour Eiffel">
+            <span class="carte__choisi">Votre choix ✓</span>
+          </div>
+          <div class="carte__corps">
+            <p class="carte__etiquette">Surprise n°1</p>
+            <h3>Bateaux Parisiens gastronomiques</h3>
+            <p>Un déjeuner ou un dîner sur la Seine, au fil des plus beaux monuments de Paris.</p>
+            <button type="button" class="btn carte__bouton" data-open="cadeau-croisiere">Ouvrir ce cadeau 🎁</button>
+          </div>
+        </li>
+
+        <li class="carte" data-carte="cadeau-caves">
+          <div class="carte__image">
+            <img src="assets/img/caves-voute-600.jpg"
+                 srcset="assets/img/caves-voute-600.jpg 600w, assets/img/caves-voute-1000.jpg 1000w"
+                 sizes="(min-width: 960px) 360px, (min-width: 640px) 40vw, 92vw"
+                 width="600" height="400" loading="lazy" alt="Une cave voûtée en pierre, éclairée, avec un mur de bouteilles">
+            <span class="carte__choisi">Votre choix ✓</span>
+          </div>
+          <div class="carte__corps">
+            <p class="carte__etiquette">Surprise n°2</p>
+            <h3>Caves du Louvre</h3>
+            <p>Une visite dégustation avec un sommelier, dans 600&nbsp;m² de caves voûtées.</p>
+            <button type="button" class="btn carte__bouton" data-open="cadeau-caves">Ouvrir ce cadeau 🎁</button>
+          </div>
+        </li>
+
+        <li class="carte" data-carte="cadeau-bus">
+          <div class="carte__image">
+            <img src="assets/img/bus-illustration.svg" width="600" height="400" loading="lazy"
+                 alt="Illustration d'un bus à étage illuminé qui passe devant la tour Eiffel sous la neige">
+            <span class="carte__choisi">Votre choix ✓</span>
+          </div>
+          <div class="carte__corps">
+            <p class="carte__etiquette">Surprise n°3</p>
+            <h3>Déjeuner à bord du Bus Toqué</h3>
+            <p>Un repas bistronomique qui roule dans Paris, à 4&nbsp;mètres de hauteur.</p>
+            <button type="button" class="btn carte__bouton" data-open="cadeau-bus">Ouvrir ce cadeau 🎁</button>
+          </div>
+        </li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="pied">
+    <p>Fait maison, avec beaucoup d'amour ❤</p>
+    <button type="button" class="bouton-neige" id="bouton-neige" aria-pressed="false" aria-label="Neige" title="Activer ou arrêter la neige">❄</button>
+  </footer>
+
+  <noscript><p class="sans-js">Activez JavaScript pour ouvrir les cadeaux.</p></noscript>
+
+  <!-- ===================== FENÊTRE 1 : CROISIÈRE ===================== -->
+  <dialog class="fiche" id="cadeau-croisiere" aria-labelledby="t-croisiere" data-nom="Bateaux Parisiens gastronomiques">
+    <button type="button" class="fiche__fermer" data-close aria-label="Fermer">×</button>
+    <div class="fiche__defilement">
+      <div class="galerie">
+        <ul class="galerie__piste" tabindex="0" aria-label="Photos de la croisière, faites glisser">
+          <li><img src="assets/img/croisiere-tour-eiffel-600.jpg" srcset="assets/img/croisiere-tour-eiffel-600.jpg 600w, assets/img/croisiere-tour-eiffel-1000.jpg 1000w" sizes="(min-width: 700px) 720px, 100vw" loading="lazy" alt="Le bateau navigue au pied de la tour Eiffel"></li>
+          <li><img src="assets/img/croisiere-diner-600.jpg" srcset="assets/img/croisiere-diner-600.jpg 600w, assets/img/croisiere-diner-1000.jpg 1000w" sizes="(min-width: 700px) 720px, 100vw" loading="lazy" alt="Un dessert et une coupe de champagne à bord, de nuit"></li>
+          <li><img src="assets/img/croisiere-dejeuner-600.jpg" srcset="assets/img/croisiere-dejeuner-600.jpg 600w, assets/img/croisiere-dejeuner-1000.jpg 1000w" sizes="(min-width: 700px) 720px, 100vw" loading="lazy" alt="Déjeuner à table avec vue sur un pont de Paris"></li>
+          <li><img src="assets/img/croisiere-seine-600.jpg" srcset="assets/img/croisiere-seine-600.jpg 600w, assets/img/croisiere-seine-1000.jpg 1000w" sizes="(min-width: 700px) 720px, 100vw" loading="lazy" alt="La Seine et ses ponts au soleil couchant"></li>
+        </ul>
+      </div>
+
+      <div class="fiche__corps">
+        <h2 id="t-croisiere">Bateaux Parisiens gastronomiques</h2>
+        <p class="accroche">Une parenthèse gourmande et panoramique au cœur de Paris.</p>
+        <p>Embarquez sur un bateau élégant et entièrement vitré. Admirez la tour Eiffel, le Louvre, Notre-Dame et le musée d'Orsay en savourant une cuisine française préparée à bord avec des produits frais de saison.</p>
+
+        <div class="formules">
+          <section class="formule">
+            <h3>☀️ Au déjeuner</h3>
+            <ul>
+              <li>2 heures de croisière, départ à 12h45</li>
+              <li>Menu 3 plats élaboré à bord</li>
+              <li>Apéritif, vins, eau minérale et café</li>
+              <li>Animation musicale</li>
+            </ul>
+          </section>
+          <section class="formule">
+            <h3>🌙 Au dîner</h3>
+            <ul>
+              <li>2h30 de croisière, départ à 20h30</li>
+              <li>Dîner 3 plats cuisiné à bord</li>
+              <li>Apéritif, vins, eau minérale et café</li>
+              <li>Musique live et Paris illuminé</li>
+            </ul>
+          </section>
+        </div>
+
+        <details class="pratique">
+          <summary>Infos pratiques</summary>
+          <dl>
+            <dt>Embarquement</dt>
+            <dd>Au pied de la tour Eiffel, Port de la Bourdonnais, ponton 5 ou 7</dd>
+            <dt>Accès</dt>
+            <dd>Métro Bir-Hakeim ou Trocadéro, RER C Champ de Mars, bus 42 et 82</dd>
+            <dt>Déjeuner</dt>
+            <dd>Accueil entre 12h00 et 12h30, retour à 14h45. Tous les jours sauf le 25 décembre et le 1er janvier.</dd>
+            <dt>Dîner</dt>
+            <dd>Accueil entre 19h45 et 20h15, retour à 23h00. Tous les jours sauf les 24, 25 et 31 décembre, le 14 février et le 14 juillet.</dd>
+            <dt>Tenue</dt>
+            <dd>Correcte au déjeuner, élégante au dîner (pas de short, tongs ni tenue de sport)</dd>
+            <dt>À bord</dt>
+            <dd>Vestiaire gratuit, animaux non admis</dd>
+          </dl>
+        </details>
+
+        <p class="credit">Crédits photos : Bateaux Parisiens – JP Salle</p>
+      </div>
+    </div>
+    <div class="fiche__pied">
+      <button type="button" class="btn btn--large" data-choose="cadeau-croisiere">Choisir ce cadeau ✨</button>
+    </div>
+  </dialog>
+
+  <!-- ===================== FENÊTRE 2 : CAVES ===================== -->
+  <dialog class="fiche" id="cadeau-caves" aria-labelledby="t-caves" data-nom="Caves du Louvre">
+    <button type="button" class="fiche__fermer" data-close aria-label="Fermer">×</button>
+    <div class="fiche__defilement">
+      <div class="galerie">
+        <ul class="galerie__piste" tabindex="0" aria-label="Photos des caves, faites glisser">
+          <li><img src="assets/img/caves-voute-600.jpg" srcset="assets/img/caves-voute-600.jpg 600w, assets/img/caves-voute-1000.jpg 1000w" sizes="(min-width: 700px) 720px, 100vw" loading="lazy" alt="La grande cave voûtée et son mur de bouteilles"></li>
+          <li><img src="assets/img/caves-degustation-600.jpg" srcset="assets/img/caves-degustation-600.jpg 600w, assets/img/caves-degustation-1000.jpg 1000w" sizes="(min-width: 700px) 720px, 100vw" loading="lazy" alt="Des visiteurs dégustent un verre de vin"></li>
+          <li><img src="assets/img/caves-aromes-600.jpg" srcset="assets/img/caves-aromes-600.jpg 600w, assets/img/caves-aromes-1000.jpg 1000w" sizes="(min-width: 700px) 720px, 100vw" loading="lazy" alt="Atelier de découverte des arômes du vin"></li>
+          <li><img src="assets/img/caves-tonneaux-600.jpg" srcset="assets/img/caves-tonneaux-600.jpg 600w, assets/img/caves-tonneaux-1000.jpg 1000w" sizes="(min-width: 700px) 720px, 100vw" loading="lazy" alt="Des rangées de tonneaux sous une voûte en pierre"></li>
+          <li><img src="assets/img/caves-facade-600.jpg" srcset="assets/img/caves-facade-600.jpg 600w, assets/img/caves-facade-1000.jpg 1000w" sizes="(min-width: 700px) 720px, 100vw" loading="lazy" alt="La façade bleue des Caves du Louvre dans la rue"></li>
+        </ul>
+      </div>
+
+      <div class="fiche__corps">
+        <h2 id="t-caves">Caves du Louvre</h2>
+        <p class="accroche">Une heure guidée par un sommelier, verre à la main.</p>
+        <p>Au cœur du vieux Paris s'élève un superbe hôtel particulier qui appartenait au sommelier du roi Louis XV. Quelques siècles plus tard, ses caves sont toujours dédiées au vin.</p>
+        <p>Au fil de la visite, vous découvrirez les terroirs français, apprendrez à reconnaître les arômes et les caractères d'un vin (astringent, rond, tannique…), et saurez mieux le choisir en magasin.</p>
+
+        <div class="formules">
+          <section class="formule">
+            <h3>🍷 Visite Classique</h3>
+            <ul>
+              <li>Entrée des Caves du Louvre</li>
+              <li>Visite guidée d'une heure par un sommelier</li>
+              <li>Dégustation de 3 vins</li>
+            </ul>
+          </section>
+          <section class="formule">
+            <h3>🥂 Visite Premium</h3>
+            <ul>
+              <li>Entrée des Caves du Louvre</li>
+              <li>Visite guidée d'une heure par un sommelier</li>
+              <li>Dégustation de 3 grands vins</li>
+            </ul>
+          </section>
+        </div>
+
+        <details class="pratique">
+          <summary>Infos pratiques</summary>
+          <dl>
+            <dt>Adresse</dt>
+            <dd>52 rue de l'Arbre Sec, 75001 Paris</dd>
+            <dt>Âge</dt>
+            <dd>À partir de 18 ans</dd>
+          </dl>
+        </details>
+
+        <p class="credit">Crédits photos : Caves du Louvre</p>
+        <p class="credit">L'abus d'alcool est dangereux pour la santé. À consommer avec modération.</p>
+      </div>
+    </div>
+    <div class="fiche__pied">
+      <button type="button" class="btn btn--large" data-choose="cadeau-caves">Choisir ce cadeau ✨</button>
+    </div>
+  </dialog>
+
+  <!-- ===================== FENÊTRE 3 : BUS TOQUÉ ===================== -->
+  <dialog class="fiche" id="cadeau-bus" aria-labelledby="t-bus" data-nom="Déjeuner à bord du Bus Toqué">
+    <button type="button" class="fiche__fermer" data-close aria-label="Fermer">×</button>
+    <div class="fiche__defilement">
+      <div class="galerie">
+        <ul class="galerie__piste" tabindex="0" aria-label="Images du Bus Toqué, faites glisser">
+          <li><img src="assets/img/bus-illustration.svg" loading="lazy" alt="Illustration du bus illuminé devant la tour Eiffel"></li>
+          <li class="galerie__polaroid">
+            <figure>
+              <img src="assets/img/bus-toque.jpg" width="150" height="194" loading="lazy" alt="Photo du Bus Toqué garé sous la tour Eiffel">
+              <figcaption>Le Bus Toqué, en vrai !</figcaption>
+            </figure>
+          </li>
+          <li><img src="assets/img/bus-table.svg" loading="lazy" alt="Illustration d'une table dressée près d'une grande fenêtre avec vue sur Paris"></li>
+        </ul>
+      </div>
+
+      <div class="fiche__corps">
+        <h2 id="t-bus">Déjeuner à bord du Bus Toqué</h2>
+        <p class="accroche">Plus qu'un restaurant, une expérience.</p>
+        <p>Découvrez ou redécouvrez Paris pendant un repas bistronomique en mouvement, dans une salle de restaurant perchée à 4&nbsp;mètres de hauteur, avec une vue imprenable sur les plus beaux monuments.</p>
+        <p>Sur chaque table, une tablette audio et vidéo raconte l'histoire de la ville à travers 96 points d'intérêt.</p>
+
+        <div class="formules">
+          <section class="formule">
+            <h3>🍽️ Au menu, en 4 temps</h3>
+            <ul>
+              <li>Le menu du moment, cuisine française « maison »</li>
+              <li>2 verres de vin ou 2 boissons sans alcool</li>
+              <li>Eau plate ou gazeuse</li>
+              <li>Café ou thé</li>
+            </ul>
+          </section>
+        </div>
+
+        <details class="pratique">
+          <summary>Infos pratiques</summary>
+          <dl>
+            <dt>Parcours</dt>
+            <dd>Déjeuner Rive Gauche, du lundi au samedi</dd>
+            <dt>Horaires</dt>
+            <dd>Arrivée à 12h10, départ à 12h30, fin entre 14h00 et 14h15</dd>
+            <dt>Réservation</dt>
+            <dd>Date à réserver à l'avance, par e-mail ou par téléphone</dd>
+          </dl>
+        </details>
+
+        <p class="credit">L'abus d'alcool est dangereux pour la santé. À consommer avec modération.</p>
+      </div>
+    </div>
+    <div class="fiche__pied">
+      <button type="button" class="btn btn--large" data-choose="cadeau-bus">Choisir ce cadeau ✨</button>
+    </div>
+  </dialog>
+
+  <!-- ===================== CONFIRMATION ===================== -->
+  <dialog class="fiche fiche--merci" id="merci" aria-labelledby="t-merci">
+    <button type="button" class="fiche__fermer" data-close aria-label="Fermer">×</button>
+    <div class="confettis" id="confettis" aria-hidden="true"></div>
+    <div class="fiche__defilement">
+      <div class="fiche__corps merci">
+        <div class="paquet" aria-hidden="true">
+          <span class="paquet__etoile">★</span>
+          <span class="paquet__couvercle"></span>
+          <span class="paquet__boite"></span>
+        </div>
+        <h2 id="t-merci">Excellent choix&nbsp;!</h2>
+        <p>Vous avez choisi&nbsp;:</p>
+        <p class="merci__nom" id="merci-nom"></p>
+
+        <p class="merci__etape"><strong>Dernière étape :</strong> envoyez-moi le message, sinon je ne le saurai pas&nbsp;!</p>
+        <blockquote class="merci__message" id="merci-message"></blockquote>
+
+        <div class="merci__actions">
+          <button type="button" class="btn btn--large" id="envoi-partage" hidden>📤 Envoyer notre choix</button>
+          <a class="btn btn--vert" id="envoi-whatsapp" target="_blank" rel="noopener">WhatsApp</a>
+          <a class="btn btn--vert" id="envoi-sms">SMS</a>
+          <a class="btn btn--vert" id="envoi-email">E-mail</a>
+          <button type="button" class="btn btn--contour" id="envoi-copie">Copier le message</button>
+        </div>
+        <p class="merci__statut" id="merci-statut" role="status"></p>
+        <button type="button" class="lien" data-close>Revoir les autres cadeaux</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="js/config.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

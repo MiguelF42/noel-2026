@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" width="600" height="400">
+  <title>Une table dressée près de la fenêtre, avec vue sur Paris</title>
+  <style>
+    .vue { animation: defile 9s ease-in-out infinite alternate; }
+    .vapeur { animation: monte 2.6s ease-in-out infinite; }
+    @keyframes defile { from { transform: translateX(16px); } to { transform: translateX(-16px); } }
+    @keyframes monte { 0% { opacity: 0; transform: translateY(6px); } 50% { opacity: .9; } 100% { opacity: 0; transform: translateY(-10px); } }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+  </style>
+  <rect width="600" height="400" fill="#4a1f28"/>
+  <defs><clipPath id="vitre"><rect x="30" y="24" width="540" height="236" rx="28"/></clipPath></defs>
+  <g clip-path="url(#vitre)">
+    <rect width="600" height="270" fill="#1c3a63"/>
+    <circle cx="492" cy="74" r="22" fill="#fdf3cf"/>
+    <g class="vue">
+      <!-- Sacré-Cœur -->
+      <path fill="#d9d3e6" d="M70 250v-52h12v-18q10-26 20 0v8q22-56 44 0v-8q10-26 20 0v18h12v52z"/>
+      <!-- Arc de Triomphe -->
+      <path fill="#e2c999" d="M232 250V160h92v90h-28v-42q-18-28-36 0v42zM226 150h104v12H226z"/>
+      <!-- tour Eiffel -->
+      <path fill="#f2c14e" d="M410 46l3 34 5 36 11 38 27 96h-20q-5-36-26-36t-26 36h-20l27-96 11-38 5-36zM396 112h28v5h-28zM384 154h52v8h-52z"/>
+      <!-- toits -->
+      <path fill="#0f2442" d="M-20 270v-40h60v-12h50v24h90v-16h40v22h130v-20h40v14h120v-30h60v18h50v40z"/>
+      <g fill="#ffd27a"><path d="M10 244h8v10h-8zM110 250h8v10h-8zM200 244h8v10h-8zM300 252h8v10h-8zM480 248h8v10h-8zM560 240h8v10h-8z"/></g>
+    </g>
+  </g>
+  <rect x="30" y="24" width="540" height="236" rx="28" fill="none" stroke="#c9d3df" stroke-width="10"/>
+
+  <!-- table -->
+  <path fill="#fbf6ec" d="M0 290h600v110H0z"/>
+  <path fill="#b3192f" d="M0 290h600v12H0z"/>
+  <!-- assiette et plat -->
+  <ellipse cx="285" cy="346" rx="94" ry="30" fill="#fff" stroke="#d8cdb8" stroke-width="3"/>
+  <ellipse cx="285" cy="340" rx="52" ry="15" fill="#f0e2bd"/>
+  <path fill="#c2763a" d="M254 340q8-34 40-28t24 28q-30 12-64 0z"/>
+  <path fill="#1f5c46" d="M278 314q4-18 22-14-4 14-22 14z"/>
+  <!-- couverts -->
+  <path stroke="#8b95a3" stroke-width="5" stroke-linecap="round" fill="none" d="M164 322v54M154 320v18q10 10 20 0v-18M406 322q14 14 0 32v22"/>
+  <!-- verres de vin -->
+  <g stroke="#9fb4c9" stroke-width="3" fill="none">
+    <path d="M444 234q-4 48 22 52t22-52zM466 286v52m-18 2h36"/>
+    <path d="M500 256q-4 40 18 44t18-44zM518 300v42m-15 2h30"/>
+  </g>
+  <path fill="#8d1023" d="M445 256q2 26 21 28t21-28z"/>
+  <path fill="#f2c14e" opacity=".8" d="M501 272q2 22 17 26t17-26z"/>
+  <!-- eau -->
+  <path fill="#bfe0ef" stroke="#7fa8c0" stroke-width="3" d="M70 204h24v26q16 12 16 34v88q0 10-10 10H64q-10 0-10-10v-88q0-22 16-34z"/>
+  <rect x="68" y="192" width="28" height="12" rx="3" fill="#1f5c46"/>
+  <!-- café -->
+  <ellipse cx="555" cy="374" rx="34" ry="9" fill="#d8cdb8"/>
+  <path fill="#fff" stroke="#b3192f" stroke-width="3" d="M533 340h44v18q-2 16-22 16t-22-16zM577 344q18 0 10 14l-11 4"/>
+  <path class="vapeur" fill="none" stroke="#9fb4c9" stroke-width="3" stroke-linecap="round" d="M547 330q-8-10 0-18m16 18q-8-10 0-18"/>
+</svg>
